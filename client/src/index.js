@@ -8,6 +8,8 @@ import Home from './pages/Home/Home';
 import Account from './pages/Account/Account';
 import Tree from './pages/Tree/Tree';
 import Login from './pages/Login/Login';
+import ResetPassword from './pages/Reset/Reset';
+import UpdatePassword from './pages/Reset/UpdatePassword';
 import Family from './pages/Family/Family';
 import ShareTree from './pages/Tree/ShareTree/ShareTree';
 import ViewSharedTrees from './pages/Tree/ViewSharedTrees/ViewSharedTrees';
@@ -15,6 +17,7 @@ import Dashboard from './components/UserActivityDashboard/UserActivityDash';
 import WebsiteSettings from './pages/WebsiteSettings/WebsiteSettings';
 // import Register from './pages/Register/Register';
 import { CurrentUserProvider } from './CurrentUserProvider';
+import { ThemeProvider } from './ThemeProvider';
 import Help from './pages/Help/Help';
 import Chat from './pages/Chat/Chat';
 import ViewSharedTree from './pages/ViewSharedTree/ViewSharedTree';
@@ -55,6 +58,16 @@ const router = createBrowserRouter([
     path: '/register',
     element: <CreateAccount />,
   },
+
+  {
+    path: '/reset-password',
+    element: <ResetPassword />,  
+  },
+  {
+    path: '/update-password',
+    element: <UpdatePassword />,  
+  },
+
   {
     path: '/tree',
     element: (
@@ -143,13 +156,15 @@ const router = createBrowserRouter([
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <CurrentUserProvider>
-  <React.StrictMode>
-    <RouterProvider router={router}>
-      <App />
-    </RouterProvider>
-  </React.StrictMode>
-  </CurrentUserProvider>
+  <ThemeProvider>
+    <CurrentUserProvider>
+      <React.StrictMode>
+        <RouterProvider router={router}>
+          <App />
+        </RouterProvider>
+      </React.StrictMode>
+    </CurrentUserProvider>
+  </ThemeProvider>
 );
 
 

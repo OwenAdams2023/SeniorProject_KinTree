@@ -1,18 +1,38 @@
-const db = require('../db/knex');
+// treeInfoModel.js - model for treeInfo table (Supabase)
+const supabase = require('../lib/supabase');
 
 const treeInfo = {
-    addObject: async (data) => {
-        return db('treeInfo').insert(data, ['id']);
+    addObject: async (newData) => {
+        console.log('addObject called with userid:', newData.userid, 'and object:', newData.object);
+        const { data: inserted, error } = await supabase
+            .from('treeinfo')
+            .insert(newData)
+            .select('*')
+            .single();
+        if (error) throw error;
+        return inserted;
     },
 
-    updateObject: async (id, data) => {
-        await db('treeInfo').where({ userId: id }).update(data);
-        const updatedObject = await db('treeInfo').where({ id }).first();
-        return updatedObject;
+    updateObject: async (userid, updateData) => {
+        console.log('updateObject called with userid:', userid, 'and data:', updateData);
+        const { data, error } = await supabase
+            .from('treeinfo')
+            .update(updateData)
+            .eq('userid', userid)
+            .select()
+            .single();
+        if (error) throw error;
+        return data;
     },
 
-    getObject: async (id) => {
-        return db('treeInfo').where({ userId: id }).first();
+    getObject: async (userid) => {
+        const { data, error } = await supabase
+            .from('treeinfo')
+            .select('*')
+            .eq('userid', userid)
+            .maybeSingle();
+        if (error) throw error;
+        return data;
     },
 };
 
